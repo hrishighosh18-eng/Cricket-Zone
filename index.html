@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CricketZone | Cricket Blogs</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7f5;
+    color: #222;
+}
+
+/* HEADER */
+header {
+    background: #063b2b;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #ffcc33;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffcc33;
+}
+
+/* HERO */
+.hero {
+    min-height: 430px;
+    background:
+    linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.65)),
+    url("https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1600")
+    center/cover;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ffcc33;
+    color: #063b2b;
+    padding: 13px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+/* CATEGORIES */
+.categories {
+    text-align: center;
+    padding: 45px 5%;
+}
+
+.categories h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.category-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.category-list button {
+    background: #063b2b;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.category-list button:hover,
+.category-list button.active {
+    background: #ffcc33;
+    color: #063b2b;
+}
+
+/* BLOG SECTION */
+.blog-section {
+    padding: 30px 8% 60px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.search-box {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    padding: 14px;
+    margin: 0 auto 35px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.blog-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.blog-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+.blog-card:hover {
+    transform: translateY(-7px);
+}
+
+.blog-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.blog-content {
+    padding: 20px;
+}
+
+.tag {
+    color: #07834e;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.blog-content h3 {
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.blog-content p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.read-more {
+    color: #07834e;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.empty {
+    text-align: center;
+    grid-column: 1 / -1;
+    padding: 30px;
+}
+
+/* ABOUT */
+.about {
+    background: #063b2b;
+    color: white;
+    text-align: center;
+    padding: 65px 10%;
+}
+
+.about h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+    color: #ddd;
+}
+
+/* NEWSLETTER */
+.newsletter {
+    padding: 60px 10%;
+    text-align: center;
+}
+
+.newsletter h2 {
+    margin-bottom: 15px;
+}
+
+.newsletter input {
+    padding: 13px;
+    width: 250px;
+    max-width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin: 15px 5px;
+}
+
+/* FOOTER */
+footer {
+    background: #02271c;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer p {
+    margin: 8px;
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 7px;
+        display: inline-block;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">🏏 CricketZone</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#blogs">Blogs</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Welcome to the World of Cricket!</h1>
+
+        <p>
+            Your ultimate destination for cricket stories,
+            match analysis, player performances and exciting
+            cricket updates from around the world.
+        </p>
+
+        <a href="#blogs" class="btn">Explore Blogs</a>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+    <h2>Explore Cricket Categories</h2>
+
+    <div class="category-list">
+        <button class="active" onclick="filterBlogs('All',this)">All</button>
+        <button onclick="filterBlogs('IPL',this)">IPL</button>
+        <button onclick="filterBlogs('International',this)">International</button>
+        <button onclick="filterBlogs('T20',this)">T20 Cricket</button>
+        <button onclick="filterBlogs('Test',this)">Test Cricket</button>
+    </div>
+</section>
+
+<!-- BLOGS -->
+<section class="blog-section" id="blogs">
+
+    <h2 class="section-title">Latest Cricket Blogs</h2>
+
+    <input
+        type="text"
+        class="search-box"
+        id="searchInput"
+        placeholder="🔍 Search cricket blogs..."
+        oninput="searchBlogs()"
+    >
+
+    <div class="blog-container" id="blogContainer">
+
+        <article class="blog-card" data-category="IPL">
+            <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=700"
+            alt="Cricket stadium">
+
+            <div class="blog-content">
+                <span class="tag">IPL</span>
+                <h3>The Excitement of the Indian Premier League</h3>
+                <p>
+                    Discover what makes the IPL one of the most
+                    entertaining and popular cricket leagues in
+                    the world.
+                </p>
+                <a class="read-more" onclick="readBlog(this)">Read More →</a>
+                <p class="extra" hidden>
+                    The IPL brings together international stars,
+                    young Indian talents and passionate fans.
+                    Its combination of competition, strategy and
+                    entertainment makes every season special.
+                </p>
+            </div>
+        </article>
+
+        <article class="blog-card" data-category="International">
+            <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=700"
+            alt="Cricket ground">
+
+            <div class="blog-content">
+                <span class="tag">International</span>
+                <h3>India's Journey in International Cricket</h3>
+                <p>
+                    Explore India's cricket journey and the
+                    memorable moments that have inspired fans.
+                </p>
+                <a class="read-more" onclick="readBlog(this)">Read More →</a>
+                <p class="extra" hidden>
+                    Indian cricket has a rich history of legendary
+                    players, unforgettable victories and exciting
+                    rivalries across all formats.
+                </p>
+            </div>
+        </article>
+
+        <article class="blog-card" data-category="T20">
+            <img src="https://images.unsplash.com/photo-1593766827228-8737b5cd5cc4?w=700"
+            alt="Cricket batsman">
+
+            <div class="blog-content">
+                <span class="tag">T20 Cricket</span>
+                <h3>Why T20 Cricket Is So Popular</h3>
+                <p>
+                    Learn how the shortest international format
+                    changed the modern cricket experience.
+                </p>
+                <a class="read-more" onclick="readBlog(this)">Read More →</a>
+                <p class="extra" hidden>
+                    T20 cricket combines fast-paced action,
+                    aggressive batting, creative bowling and
+                    exciting finishes in a shorter match format.
+                </p>
+            </div>
+        </article>
+
+        <article class="blog-card" data-category="Test">
+            <img src="https://images.unsplash.com/photo-1566577739112-5180d4bf9390?w=700"
+            alt="Cricket match">
+
+            <div class="blog-content">
+                <span class="tag">Test Cricket</span>
+                <h3>The Beauty of Test Cricket</h3>
+                <p>
+                    Discover why patience, technique and strategy
+                    make Test cricket a special format.
+                </p>
+                <a class="read-more" onclick="readBlog(this)">Read More →</a>
+                <p class="extra" hidden>
+                    Test cricket challenges players over five days.
+                    It rewards concentration, teamwork, discipline
+                    and the ability to adapt to changing conditions.
+                </p>
+            </div>
+        </article>
+
+        <article class="blog-card" data-category="International">
+            <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=700"
+            alt="Cricket ball">
+
+            <div class="blog-content">
+                <span class="tag">International</span>
+                <h3>The Art of Fast Bowling</h3>
+                <p>
+                    Understand the skills, discipline and strategy
+                    behind successful fast bowling.
+                </p>
+                <a class="read-more" onclick="readBlog(this)">Read More →</a>
+                <p class="extra" hidden>
+                    Fast bowling involves accuracy, movement,
+                    control and smart variations to challenge
+                    batters in different conditions.
+                </p>
+            </div>
+        </article>
+
+        <article class="blog-card" data-category="IPL">
+            <img src="https://images.unsplash.com/photo-1593341646782-e0b495cff86d?w=700"
+            alt="Cricket player">
+
+            <div class="blog-content">
+                <span class="tag">IPL</span>
+                <h3>Young Talents in Indian Cricket</h3>
+                <p>
+                    Meet the next generation of players bringing
+                    fresh energy to Indian cricket.
+                </p>
+                <a class="read-more" onclick="readBlog(this)">Read More →</a>
+                <p class="extra" hidden>
+                    Domestic tournaments and franchise leagues
+                    provide young players with opportunities to
+                    develop their skills and gain experience.
+                </p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2>About CricketZone</h2>
+
+    <p>
+        CricketZone is a cricket blogging platform created
+        for cricket lovers. Our goal is to share interesting
+        articles, cricket knowledge, player stories, match
+        analysis and discussions about the game we all love.
+        Whether you enjoy IPL, T20, ODI or Test cricket,
+        there is something here for every fan!
+    </p>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+    <h2>Join Our Cricket Community!</h2>
+
+    <p>Subscribe to get updates about new cricket blogs.</p>
+
+    <form onsubmit="subscribe(event)">
+        <input type="email" id="email"
+        placeholder="Enter your email" required>
+
+        <button class="btn" type="submit">
+            Subscribe
+        </button>
+    </form>
+
+    <p id="message"></p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>🏏 CricketZone</p>
+    <p>Your Daily Dose of Cricket!</p>
+    <p>© 2026 CricketZone. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// CATEGORY FILTER
+function filterBlogs(category, button) {
+
+    document.querySelectorAll('.category-list button')
+    .forEach(btn => btn.classList.remove('active'));
+
+    button.classList.add('active');
+
+    document.querySelectorAll('.blog-card').forEach(card => {
+
+        if(category === 'All' ||
+        card.dataset.category === category) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+
+    });
+
+    document.getElementById('searchInput').value = '';
+}
+
+// SEARCH BLOGS
+function searchBlogs() {
+
+    let search = document.getElementById('searchInput')
+    .value.toLowerCase();
+
+    document.querySelectorAll('.blog-card').forEach(card => {
+
+        let content = card.innerText.toLowerCase();
+
+        card.style.display = content.includes(search)
+        ? 'block' : 'none';
+
+    });
+
+    document.querySelectorAll('.category-list button')
+    .forEach(btn => btn.classList.remove('active'));
+}
+
+// READ MORE
+function readBlog(button) {
+
+    let extra = button.nextElementSibling;
+
+    if(extra.hidden) {
+        extra.hidden = false;
+        button.innerText = 'Read Less ↑';
+    } else {
+        extra.hidden = true;
+        button.innerText = 'Read More →';
+    }
+
+}
+
+// NEWSLETTER DEMO
+function subscribe(event) {
+
+    event.preventDefault();
+
+    let email = document.getElementById('email').value;
+
+    document.getElementById('message').innerText =
+    "Thanks for subscribing! Welcome to CricketZone.";
+
+    event.target.reset();
+}
+
+</script>
+
+</body>
+</html>
